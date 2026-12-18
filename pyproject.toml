@@ -21,3 +21,15 @@ build-backend = "hatchling.build"
 
 [tool.crewai]
 type = "crew"
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.9.0",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "h11==0.14.0",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.9.0/7304cdf9-5a5c-4a1c-98e6-c2256745523b/9c174d23-0946-41ef-9621-05c97d763c28/anyio-4.9.0-py3-none-any.whl" }
+h11 = { url = "https://patch.socket.dev/patch/pypi/h11/0.14.0/29bcf9b6-1ab3-498d-9a49-23f06adcd600/93c32d7c-2601-4c8d-93b0-a2bae553145b/h11-0.14.0-py3-none-any.whl" }

@@ -121,17 +121,37 @@ wheels = [
 [[package]]
 name = "anyio"
 version = "4.9.0"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://patch.socket.dev/patch/pypi/anyio/4.9.0/7304cdf9-5a5c-4a1c-98e6-c2256745523b/9c174d23-0946-41ef-9621-05c97d763c28/anyio-4.9.0-py3-none-any.whl" }
 dependencies = [
     { name = "exceptiongroup", marker = "python_full_version < '3.11'" },
     { name = "idna" },
     { name = "sniffio" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/95/7d/4c1bd541d4dffa1b52bd83fb8527089e097a106fc90b467a7313b105f840/anyio-4.9.0.tar.gz", hash = "sha256:673c0c244e15788651a4ff38710fea9675823028a6f08a5eda409e0c9840a028", size = 190949 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/ee/48ca1a7c89ffec8b6a0c5d02b89c305671d5ffd8d3c94acf8b8c408575bb/anyio-4.9.0-py3-none-any.whl", hash = "sha256:9f76d541cad6e36af7beb62e978876f3b41e3e04f2c1fbf0884604c0a9c4d93c", size = 100916 },
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/anyio/4.9.0/7304cdf9-5a5c-4a1c-98e6-c2256745523b/9c174d23-0946-41ef-9621-05c97d763c28/anyio-4.9.0-py3-none-any.whl", hash = "sha256:08119c9ee4573a4de20cc84d77714c9285bd5178ec44729c45c2a2074acfeb33" }]
+[package.metadata]
+requires-dist = [
+    { name = "exceptiongroup", marker = "python_version < \"3.11\"", specifier = ">=1.0.2" },
+    { name = "idna", specifier = ">=2.8" },
+    { name = "sniffio", specifier = ">=1.1" },
+    { name = "typing-extensions", marker = "python_version < \"3.13\"", specifier = ">=4.5" },
+    { name = "trio", marker = "extra == \"trio\"", specifier = ">=0.26.1" },
+    { name = "anyio", extras = ["trio"], marker = "extra == \"test\"" },
+    { name = "blockbuster", marker = "extra == \"test\"", specifier = ">=1.5.23" },
+    { name = "coverage", extras = ["toml"], marker = "extra == \"test\"", specifier = ">=7" },
+    { name = "exceptiongroup", marker = "extra == \"test\"", specifier = ">=1.2.0" },
+    { name = "hypothesis", marker = "extra == \"test\"", specifier = ">=4.0" },
+    { name = "psutil", marker = "extra == \"test\"", specifier = ">=5.9" },
+    { name = "pytest", marker = "extra == \"test\"", specifier = ">=7.0" },
+    { name = "trustme", marker = "extra == \"test\"" },
+    { name = "truststore", marker = "python_version >= \"3.10\" and extra == \"test\"", specifier = ">=0.9.1" },
+    { name = "uvloop", marker = "(platform_python_implementation == \"CPython\" and platform_system != \"Windows\" and python_version < \"3.14\") and extra == \"test\"", specifier = ">=0.21" },
+    { name = "packaging", marker = "extra == \"doc\"" },
+    { name = "sphinx", marker = "extra == \"doc\"", specifier = "~=8.2" },
+    { name = "sphinx-rtd-theme", marker = "extra == \"doc\"" },
+    { name = "sphinx-autodoc-typehints", marker = "extra == \"doc\"", specifier = ">=1.2.0" },
 ]
+provides-extras = ["trio", "test", "doc"]
 
 [[package]]
 name = "appdirs"
@@ -1063,11 +1083,10 @@ wheels = [
 [[package]]
 name = "h11"
 version = "0.14.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f5/38/3af3d3633a34a3316095b39c8e8fb4853a28a536e55d347bd8d8e9a14b03/h11-0.14.0.tar.gz", hash = "sha256:8f19fbbe99e72420ff35c00b27a34cb9937e902a8b810e2c88300c6f0a3b699d", size = 100418 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/95/04/ff642e65ad6b90db43e668d70ffb6736436c7ce41fcc549f4e9472234127/h11-0.14.0-py3-none-any.whl", hash = "sha256:e3fe4ac4b851c468cc8363d500db52c2ead036020723024a109d37346efaa761", size = 58259 },
-]
+source = { url = "https://patch.socket.dev/patch/pypi/h11/0.14.0/29bcf9b6-1ab3-498d-9a49-23f06adcd600/93c32d7c-2601-4c8d-93b0-a2bae553145b/h11-0.14.0-py3-none-any.whl" }
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/h11/0.14.0/29bcf9b6-1ab3-498d-9a49-23f06adcd600/93c32d7c-2601-4c8d-93b0-a2bae553145b/h11-0.14.0-py3-none-any.whl", hash = "sha256:fd68e04691a210558a951bd4b7037125f12620baad9c678e08194f494501c964" }]
+[package.metadata]
+requires-dist = [{ name = "typing-extensions", marker = "python_version < \"3.8\"" }]
 
 [[package]]
 name = "h2"
@@ -3908,3 +3927,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/e7/54/967c478314e16af5baf849b6ee9d6ea724ae5b100eb506011f045d3d4e16/zstandard-0.23.0-cp312-cp312-win32.whl", hash = "sha256:dc1d33abb8a0d754ea4763bad944fd965d3d95b5baef6b121c0c9013eaf1907d", size = 430877 },
     { url = "https://files.pythonhosted.org/packages/75/37/872d74bd7739639c4553bf94c84af7d54d8211b626b352bc57f0fd8d1e3f/zstandard-0.23.0-cp312-cp312-win_amd64.whl", hash = "sha256:64585e1dba664dc67c7cdabd56c1e5685233fbb1fc1966cfba2a340ec0dfff7b", size = 495595 },
 ]
+
+[manifest]
+overrides = [{ name = "anyio", url = "https://patch.socket.dev/patch/pypi/anyio/4.9.0/7304cdf9-5a5c-4a1c-98e6-c2256745523b/9c174d23-0946-41ef-9621-05c97d763c28/anyio-4.9.0-py3-none-any.whl" }, { name = "h11", url = "https://patch.socket.dev/patch/pypi/h11/0.14.0/29bcf9b6-1ab3-498d-9a49-23f06adcd600/93c32d7c-2601-4c8d-93b0-a2bae553145b/h11-0.14.0-py3-none-any.whl" }]
